@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ilia Samarin Design</title>
+<meta name="description" content="Interaction and product design work by Ilia Samarin: sketches, prototypes, usability tests and the decisions they changed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a designer's working sheets. Left-aligned 12-column spreads; every project shows its fidelity trail (sketch → paper → screen → test) as a labeled strip, set in mono like a drawing's title block. */
+:root{
+  --paper:#eef0ec; --sheet:#f8f9f6; --ink:#15181d; --ink-2:#5a6068; --rule:#cfd3cc;
+  --accent:#1f45d6; --accent-ink:#ffffff; --mark:#e9b320;
+  --ok:#2f8f4e; --warn:#b77c00; --bad:#c7392b;
+  --display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body:"Atkinson Hyperlegible Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  /* watch device: a fixed dark object in both themes */
+  --w-case:#0a0f1e; --w-bezel:#2a2f3a; --w-screen:#0f1a33; --w-disp:#0a1226; --w-key:#24314f; --w-key-hi:#33446b; --w-text:#e9eeff; --w-dim:#7e8aa8; --w-del:#d9483b; --w-space:#2f6bea; --w-sugg:#3e8bff; --w-chip:#16213d;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111317; --sheet:#181b20; --ink:#e9ebe7; --ink-2:#9aa1a8; --rule:#2c3037;
+  --accent:#7d97ff; --accent-ink:#0d1020; --mark:#f0c24a; --ok:#5fc27e; --warn:#e3a92e; --bad:#ff7a6b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111317; --sheet:#181b20; --ink:#e9ebe7; --ink-2:#9aa1a8; --rule:#2c3037;
+  --accent:#7d97ff; --accent-ink:#0d1020; --mark:#f0c24a; --ok:#5fc27e; --warn:#e3a92e; --bad:#ff7a6b; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,figure,ul{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-0.025em;line-height:1.02;text-wrap:balance}
+a{color:var(--accent)}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.muted{color:var(--ink-2)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:52px}
+.nav b{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-0.01em}
+.nav nav{display:flex;gap:clamp(12px,2.4vw,28px)}
+.nav nav a{color:var(--ink-2);text-decoration:none;font-size:14px}
+.nav nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding-block:clamp(48px,8vw,104px) clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(48px,9.2vw,128px);font-variation-settings:"wdth" 80;font-weight:800;letter-spacing:-0.04em;line-height:.92;max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{font-size:clamp(19px,2vw,23px);line-height:1.45;max-width:36ch;margin-top:28px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:end}
+.titleblock{border:1px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;font-size:14px;background:var(--sheet)}
+.titleblock div{padding:12px 14px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);min-width:0}
+.titleblock div:nth-child(2n){border-right:0}
+.titleblock div:nth-last-child(-n+2){border-bottom:0}
+.titleblock .mono{display:block;font-size:10.5px;margin-bottom:4px}
+.trail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px);margin-top:clamp(40px,6vw,72px)}
+.trail figure{display:grid;gap:10px;min-width:0}
+.trail .frame{aspect-ratio:4/3;overflow:hidden;background:var(--sheet);border:1px solid var(--rule)}
+.trail img{width:100%;height:100%;object-fit:cover}
+.trail figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trail figcaption b{font-weight:500;font-size:14px}
+.arrow{color:var(--accent)}
+
+/* index */
+.index{border-top:1px solid var(--ink);margin-top:clamp(24px,4vw,40px)}
+.index a{display:grid;grid-template-columns:3.2em minmax(0,1.3fr) minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.index a:hover .t{color:var(--accent)}
+.index .t{font-family:var(--display);font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-0.02em;line-height:1.1}
+.index .k{font-size:15px;color:var(--ink-2)}
+
+/* project spreads */
+.proj{padding-block:clamp(72px,10vw,128px);border-top:1px solid var(--rule)}
+.proj-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:end}
+.proj-head h2{font-size:clamp(38px,6vw,76px);font-variation-settings:"wdth" 85}
+.proj-head .tag{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.num{font-family:var(--mono);font-size:12px;background:var(--ink);color:var(--paper);padding:3px 8px}
+.proj-head p.intro{font-size:18px;line-height:1.55;max-width:42ch}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:clamp(32px,4vw,48px)}
+.meta div{background:var(--paper);padding:14px 16px;min-width:0}
+.meta .mono{display:block;font-size:10.5px;margin-bottom:4px}
+.meta span:last-child{font-size:15px}
+
+.stage{margin-top:clamp(48px,6vw,80px)}
+.stage-label{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:22px}
+.stage-label .mono{color:var(--ink)}
+.stage-label h3{font-size:clamp(22px,2.6vw,30px);letter-spacing:-0.02em}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px);align-items:start}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:1/-1}.c3{grid-column:span 3}
+.cols>*{min-width:0}
+.shot{background:var(--sheet);border:1px solid var(--rule);overflow:hidden}
+.shot img{width:100%}
+figcaption.cap{font-size:14px;color:var(--ink-2);margin-top:10px;line-height:1.45}
+figcaption.cap b{color:var(--ink);font-weight:500}
+.prose{font-size:17px;max-width:62ch}
+.prose p+p{margin-top:12px}
+.prose ul{padding-left:18px;display:grid;gap:8px}
+
+/* decision callout: the one boxed element per project */
+.decision{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:clamp(22px,3vw,32px);background:var(--ink);color:var(--paper)}
+.decision .mono{color:var(--mark)}
+.decision p{font-family:var(--display);font-size:clamp(22px,2.8vw,32px);font-weight:600;letter-spacing:-0.02em;line-height:1.18;text-wrap:balance}
+
+/* swatches */
+.swatches{display:grid;gap:12px}
+.sw{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+.sw i{display:block;height:44px;border:1px solid var(--rule)}
+.sw b{display:block;font-weight:700}
+.sw span{font-size:15px;color:var(--ink-2)}
+
+/* findings table */
+.ftable{border-top:1px solid var(--ink)}
+.frow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.frow.h{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.stat{font-family:var(--display);font-size:clamp(56px,7vw,92px);font-weight:800;letter-spacing:-0.05em;line-height:.9;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat small{font-size:.4em;color:var(--ink-2);letter-spacing:-0.02em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px}
+.stats p.l{font-size:15px;margin-top:8px;color:var(--ink-2);max-width:22ch}
+
+/* hypothesis rows */
+.hyp{border-top:1px solid var(--ink)}
+.hyp div{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1.4fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.hyp b{font-weight:700}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;justify-self:start}
+.pill.yes{color:var(--ok)}.pill.no{color:var(--bad)}.pill.part{color:var(--warn)}
+.hyp q{color:var(--ink-2);font-style:italic}
+
+/* phones row */
+.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.phones figure{min-width:0}
+.phones img{width:100%;aspect-ratio:9/19;object-fit:cover;object-position:top;border-radius:clamp(12px,1.6vw,22px);border:1px solid var(--rule)}
+.phones figcaption{font-size:13.5px;color:var(--ink-2);margin-top:10px;line-height:1.4}
+.phones figcaption b{display:block;color:var(--ink);font-weight:500}
+.pair{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.pair img{width:100%;border:1px solid var(--rule);background:#fff}
+
+/* watch lab */
+.lab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.watch{width:300px;max-width:100%;aspect-ratio:1;border-radius:50px;background:var(--w-case);padding:18px;box-shadow:0 0 0 7px var(--w-bezel),0 40px 70px -30px color-mix(in srgb,var(--accent) 60%,transparent)}
+.screen{width:100%;height:100%;background:var(--w-screen);border-radius:34px;display:flex;flex-direction:column;gap:5px;padding:11px;position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.disp{background:var(--w-disp);border-radius:7px;color:var(--w-text);font:500 12px/1 var(--mono);padding:7px 8px;white-space:nowrap;overflow:hidden;direction:rtl;text-align:left;height:26px}
+.disp span{direction:ltr;unicode-bidi:plaintext}
+.sugg{height:22px;border-radius:7px;background:var(--w-chip);border:0;color:var(--w-dim);font:500 11px/1 var(--mono);text-align:left;padding:0 8px;cursor:pointer}
+.sugg.on{background:var(--w-sugg);color:#fff}
+.sugg .pre{opacity:.7}
+.rows{display:flex;flex-direction:column;gap:4px;flex:1}
+.row{display:flex;gap:3px;justify-content:center;flex:1}
+.k{flex:0 0 calc((100% - 27px)/10);border:0;border-radius:6px;background:var(--w-key);color:var(--w-text);font:600 12px/1 var(--body);cursor:pointer;padding:0}
+.k:hover,.k:active{background:var(--w-key-hi)}
+.bottom{display:flex;gap:4px;flex:1.05}
+.bottom .k{flex:1}
+.k.del{flex:0 0 26%;background:var(--w-del);font-size:15px}
+.k.sp{background:var(--w-space)}
+.preview{position:absolute;pointer-events:none;background:var(--w-disp);border:2px solid var(--w-sugg);color:#fff;font:700 22px/1 var(--body);border-radius:8px;width:40px;height:44px;display:grid;place-items:center;transform:translate(-50%,-115%)}
+.trial{display:grid;gap:16px;min-width:0}
+.target{font-family:var(--mono);font-size:clamp(17px,2vw,21px);line-height:1.5;word-break:break-word}
+.target .ok{color:var(--ok)}.target .bad{color:var(--bad);text-decoration:underline}
+.typed{font-family:var(--mono);font-size:14px;color:var(--ink-2);min-height:1.5em;word-break:break-word}
+.wstats{display:flex;gap:32px;flex-wrap:wrap}
+.wstats b{display:block;font-family:var(--display);font-size:40px;font-weight:700;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.wstats span{font-size:13px;color:var(--ink-2)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:500 15px/1 var(--body);padding:12px 18px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+
+/* hmw */
+.hmw{font-family:var(--display);font-size:clamp(26px,3.6vw,44px);font-weight:600;letter-spacing:-0.025em;line-height:1.12;max-width:26ch;text-wrap:balance}
+.hmw mark{background:none;color:var(--accent)}
+
+/* small works */
+.works{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:40px}
+.work{display:grid;gap:14px;align-content:start;min-width:0}
+.work h3{font-size:clamp(22px,2.4vw,28px)}
+.work p{font-size:15.5px;color:var(--ink-2);max-width:48ch}
+.work .shot{aspect-ratio:4/3}
+.work .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.w6{grid-column:span 6}.w4{grid-column:span 4}.w8{grid-column:span 8}.w12{grid-column:1/-1}
+.rating{display:flex;gap:28px}
+.rating b{font-family:var(--display);font-size:44px;font-weight:800;line-height:1;letter-spacing:-0.04em}
+.rating span{display:block;font-size:13px;color:var(--ink-2)}
+
+/* about / contact */
+.about{padding-block:clamp(72px,10vw,128px);border-top:1px solid var(--ink)}
+.about h2{font-size:clamp(40px,6vw,80px);font-variation-settings:"wdth" 85;max-width:14ch}
+.toolbox{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.toolbox span{font-family:var(--mono);font-size:12px;padding:5px 9px;border:1px solid var(--rule)}
+.mail{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.mail code{font-family:var(--mono);font-size:clamp(15px,1.8vw,18px);padding:11px 14px;border:1px solid var(--ink);user-select:all;background:var(--sheet);word-break:break-all}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-2)}
+
+.rv{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){.rv{transition:none}.rv.pre{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .hero-grid,.proj-head{grid-template-columns:1fr}
+  .c4,.c5,.c6,.c7,.c8,.c3{grid-column:1/-1}
+  .w6,.w4,.w8{grid-column:1/-1}
+  .phones{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pair{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lab{grid-template-columns:1fr;justify-items:center}
+  .trial{width:100%}
+  .decision{grid-template-columns:1fr;gap:10px}
+  .hyp div,.frow{grid-template-columns:1fr;gap:6px}
+  .frow.h{display:none}
+  .index a{grid-template-columns:2.6em minmax(0,1fr) auto}
+  .index .k{display:none}
+}
+@media (max-width:560px){
+  .trail{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr}
+  .phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav nav a.opt{display:none}
+  .watch{width:270px;padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap"><b>Ilia Samarin</b><nav aria-label="Sections"><a href="#work">Work</a><a href="#more" class="opt">Studies</a><a href="#about">About</a><a href="Ilia_Samarin_Resume.pdf" target="_blank" rel="noopener">Résumé</a></nav></div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <p class="mono" style="margin-bottom:22px">Interaction &amp; product design · Portfolio 2026</p>
+      <h1>I design on paper, then let people <em>break it.</em></h1>
+      <p class="lede">Sketches, cardboard, Figma and live code, tested with real people at every step. Below are the prototypes and what each round of testing changed.</p>
+    </div>
+    <div class="titleblock" aria-label="About Ilia">
+      <div><span class="mono">School</span>Carnegie Mellon, Tepper</div>
+      <div><span class="mono">Majors</span>Business (Finance) + HCI</div>
+      <div><span class="mono">Graduating</span>December 2027</div>
+      <div><span class="mono">Based in</span>Pittsburgh, PA</div>
+      <div><span class="mono">Tools</span>Figma, FigJam, React, paper</div>
+      <div><span class="mono">Seeking</span>Summer 2027 internships</div>
+    </div>
+  </div>
+
+  <div class="trail" aria-label="One idea at three fidelities">
+    <figure><div class="frame"><img src="img/moped-whiteboard.jpg" alt="Whiteboard sketch of a speed readout reading 45 in a 50 zone with a turn arrow and the word Auto"></div><figcaption><b>Whiteboard sketch</b><span class="mono">Fidelity 1</span></figcaption></figure>
+    <figure><div class="frame"><img src="img/x-wheel.jpg" alt="Cardboard steering wheel prototype labeled with hazards, blinkers, horn, self-driving and power buttons" style="object-position:center"></div><figcaption><b>Cardboard wheel</b><span class="mono">Fidelity 2</span></figcaption></figure>
+    <figure><div class="frame"><img src="img/x-emergency.jpg" alt="Virtual dashboard showing a red Take over now banner as the moped approaches a work zone" style="object-position:center top"></div><figcaption><b>Virtual dashboard</b><span class="mono">Fidelity 3</span></figcaption></figure>
+  </div>
+  <p class="mono" style="margin-top:14px">One idea at three fidelities: the takeover alert from the moped project below.</p>
+
+  <nav class="index" id="work" aria-label="Projects">
+    <a href="#moped"><span class="mono">01</span><span class="t">Semi-autonomous moped controls</span><span class="k">Physical + head-up interface</span><span class="mono">2026</span></a>
+    <a href="#swing"><span class="mono">02</span><span class="t">SneakySwing AI golf coach</span><span class="k">Research-led mobile redesign</span><span class="mono">2026</span></a>
+    <a href="#watch"><span class="mono">03</span><span class="t">Smartwatch keyboard</span><span class="k">Live prototype, three test rounds</span><span class="mono">2026</span></a>
+    <a href="#study"><span class="mono">04</span><span class="t">StudyConnect</span><span class="k">Web app on a 12-column grid</span><span class="mono">2026</span></a>
+    <a href="#chef"><span class="mono">05</span><span class="t">Chefstack</span><span class="k">Recipe app, wireframe to hi-fi</span><span class="mono">2026</span></a>
+    <a href="#gpt"><span class="mono">06</span><span class="t">Do students notice when ChatGPT is wrong?</span><span class="k">Usability study, 12 people</span><span class="mono">2026</span></a>
+  </nav>
+</div></section>
+
+<!-- 01 MOPED -->
+<section class="proj" id="moped"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="tag"><span class="num">01</span><span class="mono">Interaction Design Fundamentals · Team Tepresent</span></div>
+      <h2>Controls for a moped that drives itself, most of the time.</h2>
+    </div>
+    <p class="intro">A semi-autonomous moped still needs the rider to take over when something unexpected happens. We designed the wheel, pedals and a head-up display for Rose, a rider who needs independence without physical strain.</p>
+  </div>
+  <div class="meta">
+    <div><span class="mono">Team</span><span>Ilia Samarin, Colin Sherlock, Arjun Rajagopala, Christian Elias, Tharun Sunthar</span></div>
+    <div><span class="mono">Methods</span><span>Functional cartography, storyboards, paper and cardboard prototypes, think-aloud tests</span></div>
+    <div><span class="mono">Output</span><span>Physical wheel, pedal mockups, visor HUD, virtual dashboard in Figma</span></div>
+  </div>
+
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Stage A</span><h3>Who it's for, and early sketches</h3></div>
+    <div class="cols">
+      <div class="c5 prose">
+        <p>Rose wants to get around on her own, but turning her head for a shoulder check hurts. That one fact shaped most of the design.</p>
+        <ul style="margin-top:14px">
+          <li>Large, low-effort controls within comfortable reach</li>
+          <li>Feedback that doesn't rely on the screen alone</li>
+          <li>Warnings in her forward view, so she doesn't twist to look</li>
+          <li>An emergency state no one could mistake for anything else</li>
+        </ul>
+      </div>
+      <figure class="c4"><div class="shot"><img src="img/moped-storyboard.jpg" alt="Hand-drawn storyboard of a rider's trip"></div><figcaption class="cap"><b>Storyboard.</b> A trip from home to the pharmacy, panel by panel.</figcaption></figure>
+      <figure class="c3"><div class="shot"><img src="img/moped-sketch.jpg" alt="Pencil sketches of rider posture and moped silhouettes"></div><figcaption class="cap"><b>Sketch sheets.</b> Rider posture and reach.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Stage B</span><h3>Paper and cardboard</h3></div>
+    <div class="cols">
+      <figure class="c7"><div class="shot"><img src="img/x-wheel.jpg" alt="Labeled cardboard steering wheel"></div><figcaption class="cap"><b>The wheel.</b> Power, Auto mode, blinkers, horn and hazards all reachable without letting go.</figcaption></figure>
+      <figure class="c5"><div class="shot"><img src="img/x-pedals.jpg" alt="Poster-paper brake and gas pedals and a helmet with a paper visor display"></div><figcaption class="cap"><b>Pedals and visor.</b> Paper dashboard screens sat inside a helmet visor and were swapped by hand as testers used each control.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Stage C</span><h3>A color for every kind of message</h3></div>
+    <div class="cols">
+      <figure class="c8"><div class="shot"><img src="img/x-states.jpg" alt="Two dashboard states side by side: Self driving with a blue outline, and Manual"></div><figcaption class="cap"><b>Auto vs. manual.</b> Speed and route stay put while the mode label and outline change.</figcaption></figure>
+      <div class="c4 swatches" aria-label="Dashboard color language">
+        <div class="sw"><i style="background:#2f8f4e"></i><div><b>Green</b><span>Something the rider chose: a blinker, Auto on</span></div></div>
+        <div class="sw"><i style="background:#e0a92a"></i><div><b>Gold</b><span>System guidance: "Turn left in 110 ft"</span></div></div>
+        <div class="sw"><i style="background:#c7392b"></i><div><b>Red</b><span>Urgent warning or takeover</span></div></div>
+        <p class="muted" style="font-size:15px">Always on screen: speed, speed limit, mode, battery and range.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Stage D</span><h3>Takeovers and forward-facing alerts</h3></div>
+    <div class="cols">
+      <figure class="c6"><div class="shot"><img src="img/x-emergency.jpg" alt="Red Take over now banner with countdown"></div><figcaption class="cap"><b>Takeover.</b> A red banner, 5-second countdown, repeating beep and red flashing on the windshield edge, grips and AUTO button. Brake or press AUTO to take over. No response: the moped stops and turns on its hazards.</figcaption></figure>
+      <figure class="c6"><div class="shot"><img src="img/x-persona.jpg" alt="Pedestrian outlined ahead, and an edge glow showing a car approaching from the left"></div><figcaption class="cap"><b>Built for Rose.</b> A pedestrian gets outlined and the moped slows. A car beside her shows up as an edge glow, so she can skip the painful shoulder check.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Stage E</span><h3>Think-aloud testing, 3 sessions</h3></div>
+    <div class="cols">
+      <div class="c4 stats" style="grid-template-columns:1fr 1fr">
+        <div><p class="stat">3<small>/3</small></p><p class="l">liked the controls or dashboard</p></div>
+        <div><p class="stat">2<small>/3</small></p><p class="l">couldn't find the blinkers</p></div>
+      </div>
+      <div class="c8">
+        <div class="ftable">
+          <div class="frow h"><span>What testers said</span><span>What it meant</span><span>What we changed</span></div>
+          <div class="frow"><span>The grip is hard to hold</span><span>It didn't feel like a steering wheel</span><span>Foam around the thumb indents</span></div>
+          <div class="frow"><span>Blinkers were hard to find</span><span>Unlabeled paddles didn't read as controls</span><span>Real buttons with arrows on the paddles</span></div>
+          <div class="frow"><span>Buttons look messy</span><span>Hand lettering slowed people down</span><span>Printed labels on 1.5 in buttons</span></div>
+          <div class="frow"><span>Where's the on/off?</span><span>Power at the wheel's base was out of sight</span><span>Flagged for the next round</span></div>
+        </div>
+      </div>
+    </div>
+    <figure style="margin-top:28px"><div class="shot"><img src="img/x-evolution.jpg" alt="Before and after: the paper wheel, then the updated wheel with blinker buttons and foam grips"></div><figcaption class="cap"><b>Next iteration.</b> Same layout, now with real blinker buttons and foam where the thumbs rest.</figcaption></figure>
+  </div>
+
+  <div class="decision rv"><span class="mono">What testing changed</span><p>On paper, the emergency alert had no clear order, urgency or consequence. Testers didn't know what would happen if they ignored it. The countdown, beep and automatic stop came straight from that finding.</p></div>
+</div></section>
+
+<!-- 02 SNEAKYSWING -->
+<section class="proj" id="swing"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="tag"><span class="num">02</span><span class="mono">Perflection AI · Client project</span></div>
+      <h2>Our biggest bet was wrong.</h2>
+    </div>
+    <p class="intro">SneakySwing is an AI golf coach with a live MVP. I led a team of 5 through 11 interviews, 7 of them on the course, to test what the founders believed about their users. Then I prototyped the fixes in Figma.</p>
+  </div>
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Research</span><h3>Three beliefs, tested</h3></div>
+    <div class="hyp">
+      <div><b>The app is easy to use</b><span class="pill part">Partly</span><q>Even I'm unsure what some of these things mean.</q></div>
+      <div><b>Strong golfers trust AI less</b><span class="pill yes">Confirmed</span><q>Someone taller is going to have a steeper swing. Will it know that?</q></div>
+      <div><b>Strong golfers stay for the edge</b><span class="pill no">Disproven</span><q>You can essentially coach yourself.</q></div>
+    </div>
+  </div>
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Design</span><h3>Screens that answer the research</h3></div>
+    <div class="phones">
+      <figure><img src="img/ss-analysis.jpg" alt="Analysis screen separating measured data from AI interpretation"><figcaption><b>Measured vs. AI guess</b>Users can see which numbers are measured and which are the AI's read.</figcaption></figure>
+      <figure><img src="img/ss-calibration.jpg" alt="Onboarding calibration for level, height and swing style"><figcaption><b>Calibration</b>Height and swing style, because "will it know I'm tall?"</figcaption></figure>
+      <figure><img src="img/ss-outcome.jpg" alt="Shot outcome tagging"><figcaption><b>Shot outcome</b>Tag where the ball went in one tap.</figcaption></figure>
+      <figure><img src="img/ss-journal.jpg" alt="Journal of saved swings with progress"><figcaption><b>Journal</b>Every swing saves itself.</figcaption></figure>
+      <figure><img src="img/ss-coach.jpg" alt="Coach mode with annotation tools and AI override"><figcaption><b>Coach mode</b>Coaches can override the AI.</figcaption></figure>
+    </div>
+  </div>
+  <div class="decision rv"><span class="mono">The call</span><p>Strong golfers would pay nothing. I pointed the founders at beginners and coaches, with six specific fixes behind it.</p></div>
+</div></section>
+
+<!-- 03 WATCH -->
+<section class="proj" id="watch"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="tag"><span class="num">03</span><span class="mono">Designing Human-Centered Software</span></div>
+      <h2>Typing on a one-inch screen.</h2>
+    </div>
+    <p class="intro">A one-thumb smartwatch keyboard with an n-gram autocomplete bar. I built it, ran 6 moderated sessions over three rounds, and rebuilt the key targets after people kept missing delete and space. This is the final version. Try it.</p>
+  </div>
+  <div class="stage">
+    <div class="lab">
+      <div class="watch" aria-label="Smartwatch keyboard prototype">
+        <div class="screen" id="screen">
+          <div class="disp" id="disp"><span id="dispText">|</span></div>
+          <button class="sugg" id="sugg" type="button">Suggest: —</button>
+          <div class="rows" id="rows"></div>
+          <div class="preview" id="preview" hidden></div>
+        </div>
+      </div>
+      <div class="trial">
+        <span class="mono">Type this phrase</span>
+        <div class="target" id="target"></div>
+        <div class="typed" id="typed" aria-live="polite"></div>
+        <div class="wstats">
+          <div><b id="wpm">—</b><span>words per minute</span></div>
+          <div><b id="err">—</b><span>errors</span></div>
+          <div><b id="done">0</b><span>phrases</span></div>
+        </div>
+        <div class="btns">
+          <button class="btn" id="next" type="button">Submit phrase</button>
+          <button class="btn ghost" id="skip" type="button">New phrase</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="decision rv"><span class="mono">The call</span><p>I cut the OK button. It added a tap to every phrase and prevented nothing. Final testing: 8.5–10.6 WPM with zero uncorrected errors.</p></div>
+</div></section>
+
+<!-- 04 STUDYCONNECT -->
+<section class="proj" id="study"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="tag"><span class="num">04</span><span class="mono">Interaction Design Fundamentals · Solo</span></div>
+      <h2>StudyConnect: find your study tribe.</h2>
+    </div>
+    <p class="intro">A web app for finding study groups. I started with a concept map, then worked every screen on a visible 12-column grid. Groups take 8 of 12 columns because they're the point. Red only marks actions and alerts.</p>
+  </div>
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Stage A → B</span><h3>Concept map, then grid-first wireframes</h3></div>
+    <div class="cols">
+      <figure class="c4"><div class="shot"><img src="img/sc-concept.jpg" alt="Sticky-note concept map of study group features"></div><figcaption class="cap"><b>Concept map.</b> Sticky notes first, then a cleaned-up digital map.</figcaption></figure>
+      <div class="c8 pair" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <img src="img/sc-lofi-0.jpg" alt="Wireframe 1 with column overlay">
+        <img src="img/sc-lofi-1.jpg" alt="Wireframe 2 with column overlay">
+        <img src="img/sc-lofi-2.jpg" alt="Wireframe 3">
+        <img src="img/sc-lofi-3.jpg" alt="Wireframe 4">
+      </div>
+    </div>
+  </div>
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Stage C</span><h3>Four high-fidelity directions</h3></div>
+    <div class="cols">
+      <div class="c8 pair" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <img src="img/sc-hifi-0.jpg" alt="Dark mockup with red grid overlay">
+        <img src="img/sc-hifi-1.jpg" alt="Light mockup with grid overlay">
+        <img src="img/sc-hifi-2.jpg" alt="Light mockup with blue actions">
+        <img src="img/sc-hifi-3.jpg" alt="Dark mockup with red actions">
+      </div>
+      <figure class="c4"><div class="shot"><img src="img/studyconnect-final.jpg" alt="Final StudyConnect web app"></div><figcaption class="cap"><b>Final.</b> Stats at top right (2,847 students, 312 groups), popular groups taking the main 8 columns.</figcaption></figure>
+    </div>
+    <figure style="margin-top:28px"><div class="shot"><img src="img/sc-rationale.jpg" alt="Annotated final design explaining information architecture, Gestalt principles and color"></div><figcaption class="cap"><b>Rationale sheet.</b> Every annotation ties a layout choice to information architecture, Gestalt grouping or color.</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 05 CHEFSTACK -->
+<section class="proj" id="chef"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="tag"><span class="num">05</span><span class="mono">Interaction Design Fundamentals · Solo</span></div>
+      <h2>Chefstack: "What's for dinner?"</h2>
+    </div>
+    <p class="intro">A recipe app built on a strict 3-column grid. The featured dish is 4× the size of its neighbors, so the eye lands there first. Five wireframes explored how to lead: by meal, by time, or by what's in the fridge.</p>
+  </div>
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Stage A</span><h3>Five wireframes</h3></div>
+    <div class="pair" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+      <img src="img/cs-lofi-0.jpg" alt="Wireframe: featured plus browse by meal">
+      <img src="img/cs-lofi-1.jpg" alt="Wireframe: how long do you have">
+      <img src="img/cs-lofi-2.jpg" alt="Wireframe: good evening greeting">
+      <img src="img/cs-lofi-3.jpg" alt="Wireframe: what can you cook tonight">
+      <img src="img/cs-lofi-4.jpg" alt="Wireframe: featured for you list">
+    </div>
+  </div>
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Stage B</span><h3>High fidelity, on the grid</h3></div>
+    <div class="cols">
+      <div class="c7 pair" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <img src="img/cs-hifi-0.jpg" alt="Hi-fi: featured salmon with grid overlay">
+        <img src="img/cs-hifi-2.jpg" alt="Hi-fi: time filters 15, 30, 60 minutes">
+        <img src="img/cs-hifi-1.jpg" alt="Hi-fi: what can you cook tonight">
+      </div>
+      <figure class="c5"><div class="shot"><img src="img/cs-rationale.jpg" alt="Annotated final Chefstack screen"></div><figcaption class="cap"><b>Final, annotated.</b> Type hierarchy, emphasis and scale, color and grid, each called out on the screen.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- 06 CHATGPT -->
+<section class="proj" id="gpt"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="tag"><span class="num">06</span><span class="mono">User-Centered Research &amp; Evaluation · Team of 6</span></div>
+      <h2>Do students notice when ChatGPT is wrong?</h2>
+    </div>
+    <p class="intro">I ran the heuristic evaluation and co-ran a 12-person usability study. Participants summarized an article with ChatGPT and then pushed back on its answers.</p>
+  </div>
+  <div class="stage rv">
+    <div class="stats">
+      <div><p class="stat">0<small>/12</small></p><p class="l">noticed the causes the summary left out</p></div>
+      <div><p class="stat">4<small>/12</small></p><p class="l">opened the article to check</p></div>
+      <div><p class="stat">12<small>/12</small></p><p class="l">saw ChatGPT drop a correct number after pushback</p></div>
+      <div><p class="stat">9<small>/12</small></p><p class="l">said the task felt easy</p></div>
+    </div>
+  </div>
+  <div class="stage rv">
+    <div class="stage-label"><span class="mono">Reframing</span><h3>Abstraction laddering</h3></div>
+    <div class="cols">
+      <div class="c7"><p class="hmw">How might we help students notice when ChatGPT <mark>leaves something out or changes its answer</mark>, without making it less convenient?</p></div>
+      <div class="c5 prose">
+        <p>Climbing the ladder showed the real goal is judgment, more than accuracy. It produced three directions: show what the AI left out, make checking the source easier, and prompt students to slow down.</p>
+        <p>The third ran into a wall. Students use AI because it's fast, so any fix has to stay as quick as the AI itself. That's why convenience is written into the problem statement.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- STUDIES -->
+<section class="proj" id="more"><div class="wrap">
+  <div class="proj-head">
+    <div><div class="tag"><span class="mono">Studies &amp; smaller work</span></div><h2>Exercises, print and strategy.</h2></div>
+    <p class="intro">Shorter pieces: close reads of products I use every day, print collateral for my own brand, and service design for real businesses.</p>
+  </div>
+  <div class="works">
+    <article class="work w8 rv">
+      <div class="shot"><img src="img/ixa-1.jpg" alt="Apple Magic Keyboard analysis with effective and problematic callouts"></div>
+      <span class="mono">Interaction design analysis</span>
+      <h3>Affordance, feedback and state, on three Apple devices</h3>
+      <p>The Magic Keyboard's caps lock light shows state before you type, but nothing tells you the battery is low. The iPhone side button hides five functions with no feedforward, so you can open Apple Pay when you meant accessibility.</p>
+    </article>
+    <article class="work w4 rv">
+      <span class="mono">Readability evaluation</span>
+      <h3>Mail vs. LinkedIn</h3>
+      <div class="rating"><div><b>5<small class="muted" style="font-size:.45em">/5</small></b><span>Mail inbox</span></div><div><b>3<small class="muted" style="font-size:.45em">/5</small></b><span>LinkedIn feed</span></div></div>
+      <p>Mail wins on consistency: bold sender, lighter preview, row gaps larger than line gaps. In LinkedIn's feed, images outweigh the post text and spacing changes from post to post.</p>
+      <p>Scored on 8 criteria, from type system and line length to grid alignment.</p>
+    </article>
+    <article class="work w6 rv">
+      <div class="shot" style="aspect-ratio:16/10;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)"><img src="img/hb-plan-0.jpg" alt="Harbrite Family Outage Plan cover page"><img src="img/hb-cards-0.jpg" alt="Harbrite emergency contact cards print sheet"></div>
+      <span class="mono">Harbrite · print collateral</span>
+      <h3>A family outage plan that ships in the box</h3>
+      <p>For my solar power bank brand: a fill-in plan and wallet-size contact cards so a family knows who to call and where to meet when the power is out. Navy and orange, large type, lots of writing room.</p>
+    </article>
+    <article class="work w6 rv">
+      <div class="shot" style="aspect-ratio:16/10"><img src="img/sidecar-blueprint.jpg" alt="Service blueprint for student club catering" style="object-position:center"></div>
+      <span class="mono">Sidecar · service design</span>
+      <h3>A catering journey for student clubs</h3>
+      <p>Clubs order food weekly but didn't know Sidecar caters. We mapped every gap from awareness to follow-up, including no menu, no intake form and unclear lead times, and proposed pilot events with clubs.</p>
+    </article>
+    <article class="work w4 rv">
+      <div class="shot" style="aspect-ratio:3/4"><img src="img/mentorship-hub.jpg" alt="Mentorship Hub mobile screen listing mentors"></div>
+      <span class="mono">LinkedIn Mentorship Hub · concept</span>
+      <h3>Mentors who were just in your shoes</h3>
+      <p>A Gen Z companion app concept. Success meant two or more real conversations in 30 days, not signups.</p>
+    </article>
+    <article class="work w8 rv" style="align-self:end">
+      <span class="mono">Fiturnly · ProdHacks 2026</span>
+      <h3>Size guidance that learns from returns</h3>
+      <p>Over half of apparel returns are about size or fit. Size charts don't learn from what gets sent back. Our spec and clickable prototype for a secondhand marketplace added a fit-confidence score, a fit profile and brand sizing reliability, with no body scan required.</p>
+      <p class="stat" style="margin-top:8px">$890B<small> U.S. returns per year</small></p>
+    </article>
+  </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+  <div class="cols">
+    <div class="c7">
+      <p class="mono" style="margin-bottom:18px">About</p>
+      <h2>Business brain, HCI hands.</h2>
+      <div class="prose" style="margin-top:24px">
+        <p>I study finance and Human-Computer Interaction at Carnegie Mellon. I direct CMU's Product Management Academy, an 18-person cohort working on real client projects, and I run two small consumer brands, Oryn and Harbrite.</p>
+        <p>Most of my work starts the same way: watch what people actually do, build the cheapest thing that tests it, and change the plan when they surprise me.</p>
+      </div>
+      <div class="toolbox" aria-label="Tools and methods"><span>Figma</span><span>FigJam</span><span>React</span><span>Python</span><span>Usability testing</span><span>Think-aloud</span><span>Heuristic evaluation</span><span>Service blueprints</span><span>Paper prototyping</span></div>
+    </div>
+    <div class="c5" style="align-self:end">
+      <p class="mono">Get in touch</p>
+      <div class="mail"><code id="email">isamarin@andrew.cmu.edu</code><button class="btn" id="copyBtn" type="button">Copy email</button></div>
+      <div class="btns" style="margin-top:14px"><a class="btn ghost" href="https://www.linkedin.com/in/iliasamarin" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="Ilia_Samarin_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="wrap foot"><span>Ilia Samarin · Pittsburgh, PA</span><span class="mono">Portfolio · December 2026</span></footer>
+
+<script src="kb.js"></script>
+<script>
+(function(){
+  var b=document.getElementById('copyBtn'), em=document.getElementById('email');
+  function sel(){ var r=document.createRange(); r.selectNodeContents(em); var s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Selected'; }
+  b.addEventListener('click',function(){ try{ navigator.clipboard.writeText(em.textContent).then(function(){ b.textContent='Copied'; }, sel); }catch(e){ sel(); } });
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove('pre'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+    [].forEach.call(document.querySelectorAll('.rv'),function(el){ if(el.getBoundingClientRect().top>innerHeight){ el.classList.add('pre'); io.observe(el); } });
+  }
+})();
+</script>
+</body>
+</html>
